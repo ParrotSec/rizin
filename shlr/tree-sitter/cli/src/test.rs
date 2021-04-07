@@ -6,12 +6,14 @@ use lazy_static::lazy_static;
 use regex::bytes::{Regex as ByteRegex, RegexBuilder as ByteRegexBuilder};
 use regex::Regex;
 use std::char;
+use std::ffi::OsStr;
 use std::fmt::Write as FmtWrite;
 use std::fs;
 use std::io::{self, Write};
 use std::path::{Path, PathBuf};
 use std::str;
 use tree_sitter::{Language, LogType, Parser, Query};
+use walkdir::WalkDir;
 
 lazy_static! {
     static ref HEADER_REGEX: ByteRegex = ByteRegexBuilder::new(r"^===+\r?\n([^=]*)\r?\n===+\r?\n")
@@ -22,6 +24,7 @@ lazy_static! {
         .multi_line(true)
         .build()
         .unwrap();
+    static ref COMMENT_REGEX: Regex = Regex::new(r"(?m)^\s*;.*$").unwrap();
     static ref WHITESPACE_REGEX: Regex = Regex::new(r"\s+").unwrap();
     static ref SEXP_FIELD_REGEX: Regex = Regex::new(r" \w+: \(").unwrap();
 }
@@ -122,17 +125,20 @@ pub fn run_tests_at_path(
 
 pub fn check_queries_at_path(language: Language, path: &Path) -> Result<()> {
     if path.exists() {
-        for entry in fs::read_dir(path)? {
-            let entry = entry?;
-            let filepath = entry.file_name();
-            let filepath = filepath.to_str().unwrap_or("");
-            let hidden = filepath.starts_with(".");
-            if !hidden {
-                let content = fs::read_to_string(entry.path()).map_err(Error::wrap(|| {
-                    format!("Error reading query file {:?}", entry.file_name())
-                }))?;
-                Query::new(language, &content).map_err(|e| (filepath, e))?;
-            }
+        for entry in WalkDir::new(path)
+            .into_iter()
+            .filter_map(|e| e.ok())
+            .filter(|e| {
+                e.file_type().is_file()
+                    && e.path().extension().and_then(OsStr::to_str) == Some("scm")
+                    && !e.path().starts_with(".")
+            })
+        {
+            let filepath = entry.file_name().to_str().unwrap_or("");
+            let content = fs::read_to_string(entry.path()).map_err(Error::wrap(|| {
+                format!("Error reading query file {:?}", entry.file_name())
+            }))?;
+            Query::new(language, &content).map_err(|e| (filepath, e))?;
         }
     }
     Ok(())
@@ -392,8 +398,10 @@ fn parse_test_content(name: String, content: String, file_path: Option<PathBuf>)
                         input.pop();
                     }
 
+                    // Remove all comments
+                    let output = COMMENT_REGEX.replace_all(output, "").to_string();
                     // Normalize the whitespace in the expected output.
-                    let output = WHITESPACE_REGEX.replace_all(output.trim(), " ").to_string();
+                    let output = WHITESPACE_REGEX.replace_all(output.trim(), " ");
                     let output = output.replace(" )", ")");
 
                     // Identify if the expected output has fields indicated. If not, then
@@ -585,6 +593,75 @@ output 2
 "#
             .trim_start()
             .to_string()
+        );
+    }
+
+    #[test]
+    fn test_parse_test_content_with_comments_in_sexp() {
+        let entry = parse_test_content(
+            "the-filename".to_string(),
+            r#"
+==================
+sexp with comment
+==================
+code
+---
+
+; Line start comment
+(a (b))
+
+==================
+sexp with comment between
+==================
+code
+---
+
+; Line start comment
+(a 
+; ignore this
+    (b)
+    ; also ignore this
+)
+
+=========================
+sexp with ';'
+=========================
+code
+---
+
+(MISSING ";")
+        "#
+            .trim()
+            .to_string(),
+            None,
+        );
+
+        assert_eq!(
+            entry,
+            TestEntry::Group {
+                name: "the-filename".to_string(),
+                children: vec![
+                    TestEntry::Example {
+                        name: "sexp with comment".to_string(),
+                        input: "code".as_bytes().to_vec(),
+                        output: "(a (b))".to_string(),
+                        has_fields: false,
+                    },
+                    TestEntry::Example {
+                        name: "sexp with comment between".to_string(),
+                        input: "code".as_bytes().to_vec(),
+                        output: "(a (b))".to_string(),
+                        has_fields: false,
+                    },
+                    TestEntry::Example {
+                        name: "sexp with ';'".to_string(),
+                        input: "code".as_bytes().to_vec(),
+                        output: "(MISSING \";\")".to_string(),
+                        has_fields: false,
+                    }
+                ],
+                file_path: None,
+            }
         );
     }
 }

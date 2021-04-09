@@ -4,7 +4,7 @@
 #!/usr/bin/make -f
 DEB_HOST_MULTIARCH ?= $(shell dpkg-architecture -qDEB_HOST_MULTIARCH)
 
-EXTRA_FLAGS=-Duse_sys_capstone=true
+EXTRA_FLAGS=-Duse_sys_capstone=auto
 EXTRA_FLAGS+= -Duse_sys_magic=true
 EXTRA_FLAGS+= -Duse_sys_zip=true
 EXTRA_FLAGS+= -Duse_sys_zlib=true

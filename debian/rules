@@ -5,11 +5,11 @@
 DEB_HOST_MULTIARCH ?= $(shell dpkg-architecture -qDEB_HOST_MULTIARCH)
 
 EXTRA_FLAGS=-Duse_sys_capstone=auto
-EXTRA_FLAGS+= -Duse_sys_magic=true
-EXTRA_FLAGS+= -Duse_sys_zip=true
-EXTRA_FLAGS+= -Duse_sys_zlib=true
-EXTRA_FLAGS+= -Duse_sys_lz4=true
-EXTRA_FLAGS+= -Duse_sys_xxhash=true
+EXTRA_FLAGS+= -Duse_sys_magic=auto
+EXTRA_FLAGS+= -Duse_sys_zip=auto
+EXTRA_FLAGS+= -Duse_sys_zlib=auto
+EXTRA_FLAGS+= -Duse_sys_lz4=auto
+EXTRA_FLAGS+= -Duse_sys_xxhash=auto
 EXTRA_FLAGS+= -Duse_webui=false
 EXTRA_FLAGS+= -DSOURCE_DATE_EPOCH=${SOURCE_DATE_EPOCH}
 

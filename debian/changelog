@@ -1,3 +1,10 @@
+rizin (0.2.0-parrot0) rolling-testing; urgency=medium
+
+  * Update URL for new version
+  * New upstream version 0.2.0
+
+ -- Nong Hoang Tu <dmknght@parrotsec.org>  Fri, 09 Apr 2021 21:54:05 +0700
+
 rizin (0.1.2-parrot0) rolling-testing; urgency=medium
 
   * New upstream version 0.1.2

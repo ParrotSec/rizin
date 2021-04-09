@@ -1,3 +1,10 @@
+rizin (0.2.0-parrot1) rolling-testing; urgency=medium
+
+  * Fix compile error of capstone build
+  * Update build flags
+
+ -- Nong Hoang Tu <dmknght@parrotsec.org>  Fri, 09 Apr 2021 22:29:59 +0700
+
 rizin (0.2.0-parrot0) rolling-testing; urgency=medium
 
   * Update URL for new version

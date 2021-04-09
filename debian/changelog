@@ -1,4 +1,4 @@
-rizin (0.2.0-parrot1) rolling-testing; urgency=medium
+rizin (0.2.0-0parrot1) rolling-testing; urgency=medium
 
   * Fix compile error of capstone build
   * Update build flags

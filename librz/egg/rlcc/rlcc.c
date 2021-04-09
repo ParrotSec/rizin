@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2016 pancake <pancake@nopcode.org>
+// SPDX-License-Identifier: LGPL-3.0-only
+
 /* Radare Language Code Compiler */
 
 #include <mpc.h>
@@ -188,7 +191,7 @@ int main(int argc, char **argv) {
 	if (err != NULL) {
 		mpc_err_print(err);
 		mpc_err_delete(err);
-		exit(1);
+		return -1;
 	}
 
 #if 1

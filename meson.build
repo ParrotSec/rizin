@@ -1,5 +1,5 @@
 project('rizin', 'c',
-  version: 'v0.2.0',
+  version: 'v0.2.1',
   license: 'LGPL3',
   meson_version: '>=0.55.0',
   default_options: [
@@ -148,7 +148,7 @@ endif
 
 if get_option('default_library') == 'shared'
   if cc.has_argument('-fvisibility=hidden')
-    add_project_arguments('-fvisibility=hidden', language: 'c')
+    add_global_arguments('-fvisibility=hidden', language: 'c')
   endif
 endif
 

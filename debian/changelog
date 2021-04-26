@@ -1,3 +1,9 @@
+rizin (0.2.1-parrot0) rolling-testing; urgency=medium
+
+  * New upstream version 0.2.1
+
+ -- Nong Hoang Tu <dmknght@parrotsec.org>  Mon, 26 Apr 2021 21:33:33 +0700
+
 rizin (0.2.0-0parrot1) rolling-testing; urgency=medium
 
   * Fix compile error of capstone build

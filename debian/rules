@@ -10,11 +10,11 @@ EXTRA_FLAGS+= -Duse_sys_libzip=auto
 EXTRA_FLAGS+= -Duse_sys_zlib=auto
 EXTRA_FLAGS+= -Duse_sys_lz4=auto
 EXTRA_FLAGS+= -Duse_sys_xxhash=auto
-EXTRA_FLAGS+= -Duse_sys_libzip_openssl=auto
+#EXTRA_FLAGS+= -Duse_sys_libzip_openssl=auto
 EXTRA_FLAGS+= -Duse_sys_libuv=auto
 EXTRA_FLAGS+= -Duse_sys_openssl=auto
 EXTRA_FLAGS+= -Duse_webui=false
-EXTRA_FLAGS+= -DSOURCE_DATE_EPOCH=${SOURCE_DATE_EPOCH}
+#EXTRA_FLAGS+= -DSOURCE_DATE_EPOCH=${SOURCE_DATE_EPOCH}
 
 DEB_BUILD_MAINT_OPTIONS = hardening=+bindnow
 DPKG_EXPORT_BUILDFLAGS = 1
@@ -42,7 +42,7 @@ endif
 	dh $@ --buildsystem=meson
 
 override_dh_auto_configure:
-	meson -Duse_sys_capstone=auto -Duse_sys_magic=auto -Duse_sys_zip=auto -Duse_sys_zlib=auto -Duse_sys_lz4=auto -Duse_sys_xxhash=auto -Duse_webui=false --prefix=/usr obj-x86_64-linux-gnu
+	meson -Duse_sys_capstone=auto ${EXTRA_FLAGS} --buildtype=release --prefix=/usr obj-x86_64-linux-gnu
 	#dh_auto_configure -- --reconfigure ${EXTRA_FLAGS} --prefix=/usr
 
 override_dh_auto_test:

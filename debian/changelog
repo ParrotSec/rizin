@@ -1,3 +1,16 @@
+rizin (0.3.0-0parrot2) rolling; urgency=medium
+
+  * Test new build flags
+  * Try to make compile flags work with new meson
+  * Try to work again with different branch of release
+  * New regex for upstream tarball
+  * change version to triggert uscan automatically
+  * New upstream version 0.3.0
+  * REstore real version of changelog
+  * Remove testing lib at compile time (libc6-dev) and add sdb
+
+ -- Nong Hoang Tu <dmknght@parrotsec.org>  Sun, 26 Sep 2021 07:08:44 +0700
+
 rizin (0.3.0-0parrot1) rolling-testing; urgency=medium
 
   * New upstream version 0.3.0

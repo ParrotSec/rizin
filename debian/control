@@ -19,7 +19,7 @@ Build-Depends: debhelper-compat (= 13),
                zlib1g-dev,
                autotools-dev,
                libuv1-dev,
-               libc6-dev
+               sdb
 Standards-Version: 4.5.1
 Homepage: https://rizin.re/
 Vcs-Browser: https://nest.parrotsec.org/packages/tools/rizin

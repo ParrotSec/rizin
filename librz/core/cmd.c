@@ -1527,28 +1527,23 @@ RZ_IPI int rz_cmd_panels(void *data, const char *input) {
 	if (core->vmode) {
 		return false;
 	}
-	if (*input == '?') {
-		rz_core_cmd_help(core, help_msg_v);
-		return false;
-	}
 	if (!rz_cons_is_interactive()) {
 		eprintf("Panel mode requires scr.interactive=true.\n");
 		return false;
 	}
-	if (*input == ' ') {
+	char *sp = strchr(input, ' ');
+	switch (input[0]) {
+	case ' ': // "v [name]"
 		if (core->panels) {
 			rz_load_panels_layout(core, input + 1);
 		}
 		rz_config_set(core->config, "scr.layout", input + 1);
 		return true;
-	}
-	if (*input == '=') {
+	case '=': // "v= [name]"
 		rz_save_panels_layout(core, input + 1);
 		rz_config_set(core->config, "scr.layout", input + 1);
 		return true;
-	}
-	if (*input == 'i') {
-		char *sp = strchr(input, ' ');
+	case 'i': // "vi [file]"
 		if (sp) {
 			char *r = rz_core_editor(core, sp + 1, NULL);
 			if (r) {
@@ -1559,9 +1554,13 @@ RZ_IPI int rz_cmd_panels(void *data, const char *input) {
 		}
 		////rz_sys_cmdf ("v%s", input);
 		return false;
+	case 0:
+		rz_core_visual_panels_root(core, core->panels_root);
+		return true;
+	default:
+		rz_core_cmd_help(core, help_msg_v);
+		return false;
 	}
-	rz_core_visual_panels_root(core, core->panels_root);
-	return true;
 }
 
 RZ_IPI int rz_cmd_visual(void *data, const char *input) {
@@ -6005,17 +6004,22 @@ struct ts_data_symbol_map map_ts_symbols[] = {
 	{ NULL, NULL },
 };
 
-static void ts_symbols_init(RzCmd *cmd) {
-	if (cmd->language) {
-		return;
+/**
+ * \brief Create an instance of RzCmd for the Rizin language
+ */
+RZ_API RzCmd *rz_core_cmd_new(bool has_cons) {
+	RzCmd *res = rz_cmd_new(has_cons);
+	if (!res) {
+		return NULL;
 	}
+
 	TSLanguage *lang = tree_sitter_rzcmd();
-	cmd->language = lang;
-	cmd->ts_symbols_ht = ht_up_new0();
+	res->language = lang;
+	res->ts_symbols_ht = ht_up_new0();
 	struct ts_data_symbol_map *entry = map_ts_stmt_handlers;
 	while (entry->name) {
 		TSSymbol symbol = ts_language_symbol_for_name(lang, entry->name, strlen(entry->name), true);
-		ht_up_insert(cmd->ts_symbols_ht, symbol, entry->data);
+		ht_up_insert(res->ts_symbols_ht, symbol, entry->data);
 		entry++;
 	}
 
@@ -6025,11 +6029,10 @@ static void ts_symbols_init(RzCmd *cmd) {
 		*sym_ptr = ts_language_symbol_for_name(lang, entry->name, strlen(entry->name), true);
 		entry++;
 	}
+	return res;
 }
 
 static RzCmdStatus core_cmd_tsrzcmd(RzCore *core, const char *cstr, bool split_lines, bool log) {
-	ts_symbols_init(core->rcmd);
-
 	TSParser *parser = ts_parser_new();
 	bool language_ok = ts_parser_set_language(parser, (TSLanguage *)core->rcmd->language);
 	rz_return_val_if_fail(language_ok, RZ_CMD_STATUS_INVALID);
@@ -6521,7 +6524,7 @@ RZ_API void rz_core_cmd_init(RzCore *core) {
 		{ "z", "zignatures", rz_cmd_zign },
 	};
 
-	core->rcmd = rz_cmd_new(!!core->cons);
+	core->rcmd = rz_core_cmd_new(!!core->cons);
 	core->rcmd->macro.user = core;
 	core->rcmd->macro.num = core->num;
 	core->rcmd->macro.cmd = core_cmd0_wrapper;

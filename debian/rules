@@ -42,7 +42,7 @@ endif
 	dh $@ --buildsystem=meson
 
 override_dh_auto_configure:
-	meson -Duse_sys_capstone=auto ${EXTRA_FLAGS} --buildtype=release --prefix=/usr obj-x86_64-linux-gnu
+	meson ${EXTRA_FLAGS} --buildtype=release --prefix=/usr obj-x86_64-linux-gnu
 	#dh_auto_configure -- --reconfigure ${EXTRA_FLAGS} --prefix=/usr
 
 override_dh_auto_test:

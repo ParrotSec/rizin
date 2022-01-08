@@ -1,3 +1,9 @@
+rizin (0.3.3-0parrot2) rolling; urgency=medium
+
+  * Add python3-yaml to build-depends
+
+ -- Nong Hoang Tu <dmknght@parrotsec.org>  Sat, 08 Jan 2022 08:00:15 +0700
+
 rizin (0.3.3-0parrot1) rolling-testing; urgency=medium
 
   * New upstream version 0.3.3

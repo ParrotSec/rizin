@@ -46,7 +46,7 @@ Description: libraries from the rizin suite
  The project aims to create a complete, portable, multi-architecture,
  unix-like toolchain for reverse engineering.
  .
- It is composed by an hexadecimal editor (radare) with a wrapped IO
+ It is composed by an hexadecimal editor (rizin) with a wrapped IO
  layer supporting multiple backends for local/remote files, debugger
  (OS X, BSD, Linux, W32), stream analyzer, assembler/disassembler (rasm)
  for x86, ARM, PPC, m68k, Java, MSIL, SPARC, code analysis modules and
@@ -67,7 +67,7 @@ Description: devel files from the rizin suite
  The project aims to create a complete, portable, multi-architecture,
  unix-like toolchain for reverse engineering.
  .
- It is composed by an hexadecimal editor (radare) with a wrapped IO
+ It is composed by an hexadecimal editor (rizin) with a wrapped IO
  layer supporting multiple backends for local/remote files, debugger
  (OS X, BSD, Linux, W32), stream analyzer, assembler/disassembler (rasm)
  for x86, ARM, PPC, m68k, Java, MSIL, SPARC, code analysis modules and
@@ -86,7 +86,7 @@ Description: arch independent files from the rizin suite
  The project aims to create a complete, portable, multi-architecture,
  unix-like toolchain for reverse engineering.
  .
- It is composed by an hexadecimal editor (radare) with a wrapped IO
+ It is composed by an hexadecimal editor (rizin) with a wrapped IO
  layer supporting multiple backends for local/remote files, debugger
  (OS X, BSD, Linux, W32), stream analyzer, assembler/disassembler (rasm)
  for x86, ARM, PPC, m68k, Java, MSIL, SPARC, code analysis modules and

@@ -54,7 +54,7 @@ override_dh_auto_install:
 	dh_auto_install
 	# install zsh completion files
 	# Remove incorrect executable flag
-	chmod a-x debian/tmp/usr/share/rizin/*/magic/*
+	chmod a-x debian/tmp/usr/share/rizin/magic/*
 
 override_dh_missing:
 	dh_missing --fail-missing

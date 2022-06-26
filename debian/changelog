@@ -1,3 +1,9 @@
+rizin (0.4.0-0parrot3) parrot-updates; urgency=medium
+
+  * Edit the description, correct name of rizin
+
+ -- Nong Hoang Tu <dmknght@parrotsec.org>  Sun, 26 Jun 2022 09:59:54 +0700
+
 rizin (0.4.0-0parrot2) parrot-updates; urgency=medium
 
   * Remove flag webui

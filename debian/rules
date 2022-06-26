@@ -13,7 +13,6 @@ EXTRA_FLAGS+= -Duse_sys_xxhash=auto
 #EXTRA_FLAGS+= -Duse_sys_libzip_openssl=auto
 EXTRA_FLAGS+= -Duse_sys_libuv=auto
 EXTRA_FLAGS+= -Duse_sys_openssl=auto
-EXTRA_FLAGS+= -Duse_webui=false
 #EXTRA_FLAGS+= -DSOURCE_DATE_EPOCH=${SOURCE_DATE_EPOCH}
 
 DEB_BUILD_MAINT_OPTIONS = hardening=+bindnow

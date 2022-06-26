@@ -8,9 +8,17 @@
 #include <string.h>
 #include <stdbool.h>
 #include <stdio.h>
+#include <stdint.h>
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+#ifndef HAVE_EPRINTF
 #undef eprintf
 #define eprintf(...) fprintf(stderr,__VA_ARGS__)
+#define HAVE_EPRINTF 1
+#endif
 
 // Copied from https://gcc.gnu.org/wiki/Visibility
 #ifndef SDB_API
@@ -39,7 +47,6 @@
 #if __WIN32__ || __MINGW__ || __WINDOWS__ || _MSC_VER
 #define __SDB_WINDOWS__ 1
 #define DIRSEP '\\'
-#include <windows.h>
 #include <io.h>
 #else
 // CYGWIN AND UNIX
@@ -142,5 +149,9 @@ static inline void ut32_unpack(char s[4], ut32 *u) {
 	result += (ut8) s[0];
 	*u = result;
 }
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif

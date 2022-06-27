@@ -1,3 +1,9 @@
+rizin (0.4.0-0parrot4) parrot-updates; urgency=medium
+
+  * Add installation for cmake files. Fix failed to build rizin-cutter
+
+ -- Nong Hoang Tu <dmknght@parrotsec.org>  Tue, 28 Jun 2022 00:05:26 +0700
+
 rizin (0.4.0-0parrot3) parrot-updates; urgency=medium
 
   * Edit the description, correct name of rizin

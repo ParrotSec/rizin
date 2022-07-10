@@ -1,7 +1,4 @@
 #!/usr/bin/make -f
-# See debhelper(7) (uncomment to enable)
-# output every command that modifies files on the build system.
-#!/usr/bin/make -f
 DEB_HOST_MULTIARCH ?= $(shell dpkg-architecture -qDEB_HOST_MULTIARCH)
 
 EXTRA_FLAGS= -Duse_sys_capstone=auto
@@ -38,11 +35,7 @@ EXTRA_FLAGS+= -Ddebugger=true
 endif
 
 %:
-	dh $@ --buildsystem=meson
-
-override_dh_auto_configure:
-	meson ${EXTRA_FLAGS} --buildtype=release --prefix=/usr obj-x86_64-linux-gnu
-	#dh_auto_configure -- --reconfigure ${EXTRA_FLAGS} --prefix=/usr
+	dh $@ --buildsystem=meson --prefix=/usr --buildtype=release
 
 override_dh_auto_test:
 	# skip tests

@@ -1,3 +1,9 @@
+rizin (0.4.0-0parrot5) parrot-updates; urgency=medium
+
+  * Improve build rule
+
+ -- Nong Hoang Tu <dmknght@parrotsec.org>  Mon, 11 Jul 2022 06:32:49 +0700
+
 rizin (0.4.0-0parrot4) parrot-updates; urgency=medium
 
   * Add installation for cmake files. Fix failed to build rizin-cutter

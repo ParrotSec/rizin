@@ -249,7 +249,7 @@ objc_cache_opt_info *rz_dyldcache_get_objc_opt_info(RzBinFile *bf, RzDyldCache *
 	RzListIter *iter;
 	RzDyldBinImage *bin;
 	rz_list_foreach (cache->bins, iter, bin) {
-		if (strcmp(bin->file, "lib/libobjc.A.dylib")) {
+		if (!bin->file || strcmp(bin->file, "lib/libobjc.A.dylib")) {
 			continue;
 		}
 
@@ -626,6 +626,8 @@ static RzList *create_cache_bins(RzDyldCache *cache) {
 					} else {
 						bin->file = strdup(file);
 					}
+				} else {
+					bin->file = rz_str_newf("unknown_image_%08" PFMT64x, symbols_off);
 				}
 				rz_list_append(bins, bin);
 				break;
@@ -995,7 +997,7 @@ static RzDyldRebaseInfos *get_rebase_infos(RzDyldCache *cache) {
 	}
 
 	if (!cache->hdr->slideInfoOffset || !cache->hdr->slideInfoSize) {
-		ut32 total_slide_infos = 0;
+		size_t total_slide_infos = 0;
 		ut32 n_slide_infos[MAX_N_HDR];
 
 		ut32 i;
@@ -1004,7 +1006,12 @@ static RzDyldRebaseInfos *get_rebase_infos(RzDyldCache *cache) {
 			if (!rz_buf_read_le32_at(cache->buf, 0x13c + hdr_offset, &n_slide_infos[i])) {
 				goto beach;
 			}
-			total_slide_infos += n_slide_infos[i];
+			ut32 total = total_slide_infos + n_slide_infos[i];
+			if (total < total_slide_infos) {
+				// overflow
+				goto beach;
+			}
+			total_slide_infos = total;
 		}
 
 		if (!total_slide_infos) {

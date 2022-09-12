@@ -1,5 +1,5 @@
 project('rizin', 'c',
-  version: 'v0.4.0',
+  version: 'v0.4.1',
   license: 'LGPL3',
   meson_version: '>=0.55.0',
   default_options: [
@@ -140,9 +140,9 @@ if is_static_build
 endif
 
 if cc.has_argument('--std=gnu99')
-  add_project_arguments('--std=gnu99', language: ['c', 'cpp'])
+  add_global_arguments('--std=gnu99', language: ['c', 'cpp'])
 elif cc.has_argument('--std=c99')
-  add_project_arguments('--std=c99', language: ['c', 'cpp'])
+  add_global_arguments('--std=c99', language: ['c', 'cpp'])
 endif
 
 # Sanitize correct usage of rz_strf()
@@ -485,6 +485,7 @@ foreach item : [
     ['pipe2', '#define _GNU_SOURCE\n#include <fcntl.h>\n#include <unistd.h>', []],
     # copy_file_range for now disable on freebsd as it s not reliable even for small chunks
     ['copy_file_range', '#ifdef __linux__\n#define _GNU_SOURCE\n#include <unistd.h>\n#endif', []],
+    ['backtrace', '', []],
   ]
   func = item[0]
   ok = cc.has_function(func, prefix: item[1], dependencies: item[2])

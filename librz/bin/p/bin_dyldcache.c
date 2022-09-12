@@ -46,6 +46,9 @@ static struct MACH0_(obj_t) * bin_to_mach0(RzBinFile *bf, RzDyldBinImage *bin) {
 	opts.symbols_off = bin->symbols_off;
 
 	struct MACH0_(obj_t) *mach0 = MACH0_(new_buf)(buf, &opts);
+	if (!mach0) {
+		return NULL;
+	}
 
 	mach0->user = cache;
 	mach0->va2pa = &bin_obj_va2pa;
@@ -432,6 +435,11 @@ static RzList *classes(RzBinFile *bf) {
 			ut8 *pointers_end = pointers + sections[i].size;
 
 			for (; cursor < pointers_end; cursor += 8) {
+				if ((cursor + 8) > pointers_end) {
+					MACH0_(mach0_free)
+					(mach0);
+					goto beach;
+				}
 				ut64 pointer_to_class = rz_read_le64(cursor);
 
 				RzBinClass *klass;

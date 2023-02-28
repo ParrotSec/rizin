@@ -87,8 +87,6 @@ RUN
 NAME=o =
 FILE=malloc://1024
 CMDS=<<EOF
-e file.nowarn=true
-e file.loadmethod=append
 o =;ol~?
 EOF
 EXPECT=<<EOF
@@ -321,12 +319,12 @@ EXPECT=<<EOF
 EOF
 RUN
 
-NAME=oC ob fix
+NAME=malloc ob fix
 FILE=--
 CMDS=<<EOF
 e asm.arch=x86
 e asm.bits=64
-oC 1024
+o malloc://1024
 obl
 EOF
 EXPECT=<<EOF
@@ -336,9 +334,8 @@ RUN
 
 NAME=oblj
 FILE==
+ARGS=-a x86 -b 64
 CMDS=<<EOF
-e asm.arch=x86
-e asm.bits=64
 oblj~{}
 EOF
 EXPECT=<<EOF
@@ -385,9 +382,8 @@ RUN
 
 NAME=o--
 FILE==
+ARGS=-a x86 -b 64
 CMDS=<<EOF
-e asm.arch=x86
-e asm.bits=64
 o =
 ol~?
 obl
@@ -560,6 +556,7 @@ on+ .true32-copy
 p8 2
 wx 9090
 p8 2
+o--
 rm .true32-copy
 EOF
 EXPECT=<<EOF

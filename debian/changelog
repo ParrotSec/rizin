@@ -1,3 +1,9 @@
+rizin (0.5.1-1parrot2) parrot-updates; urgency=medium
+
+  * Remove duplicate lib in dependencies
+
+ -- Nong Hoang Tu <dmknght@parrotsec.org>  Tue, 28 Feb 2023 10:43:52 +0700
+
 rizin (0.5.1-1parrot1) parrot-updates; urgency=medium
 
   * New upstream version 0.5.1

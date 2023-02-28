@@ -18,7 +18,6 @@ Build-Depends: debhelper-compat (= 13),
                python3-setuptools,
                zlib1g-dev,
                autotools-dev,
-               libuv1-dev,
                python3-yaml
 Standards-Version: 4.5.1
 Homepage: https://rizin.re/

@@ -40,13 +40,13 @@ static void ansi_make_tempname(char *buf, size_t len, const char *name, zip_uint
 
 zip_win32_file_operations_t ops_ansi = {
     ansi_allocate_tempname,
-    CreateFileA,
-    DeleteFileA,
-    GetFileAttributesA,
-    GetFileAttributesExA,
+    (create_file_td)CreateFileA,
+    (delete_file_td)DeleteFileA,
+    (get_file_attributes_td)GetFileAttributesA,
+    (get_file_attributes_ex_td)GetFileAttributesExA,
     ansi_make_tempname,
-    MoveFileExA,
-    SetFileAttributesA,
+    (move_file_td)MoveFileExA,
+    (set_file_attributes_td)SetFileAttributesA,
     strdup
 };
 

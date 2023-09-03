@@ -42,13 +42,13 @@ static char *utf16_strdup(const char *string);
 
 zip_win32_file_operations_t ops_utf16 = {
     utf16_allocate_tempname,
-    utf16_create_file,
-    DeleteFileW,
-    GetFileAttributesW,
-    GetFileAttributesExW,
+    (create_file_td)utf16_create_file,
+    (delete_file_td)DeleteFileW,
+    (get_file_attributes_td)GetFileAttributesW,
+    (get_file_attributes_ex_td)GetFileAttributesExW,
     utf16_make_tempname,
-    MoveFileExW,
-    SetFileAttributesW,
+    (move_file_td)MoveFileExW,
+    (set_file_attributes_td)SetFileAttributesW,
     utf16_strdup
 };
 

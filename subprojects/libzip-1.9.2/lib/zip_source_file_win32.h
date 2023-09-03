@@ -49,17 +49,25 @@
 
 #include "zip_source_file.h"
 
+typedef HANDLE (__stdcall *create_file_td)(const void *name, DWORD access, DWORD share_mode, PSECURITY_ATTRIBUTES security_attributes, DWORD creation_disposition, DWORD file_attributes, HANDLE template_file);
+typedef BOOL (__stdcall *delete_file_td)(const void *name);
+typedef DWORD (__stdcall *get_file_attributes_td)(const void *name);
+typedef BOOL (__stdcall *get_file_attributes_ex_td)(const void *name, GET_FILEEX_INFO_LEVELS info_level, void *information);
+typedef BOOL (__stdcall *move_file_td)(const void *from, const void *to, DWORD flags);
+typedef BOOL (__stdcall *set_file_attributes_td)(const void *name, DWORD attributes);
+
 struct zip_win32_file_operations {
     char *(*allocate_tempname)(const char *name, size_t extra_chars, size_t *lengthp);
-    HANDLE(__stdcall *create_file)(const void *name, DWORD access, DWORD share_mode, PSECURITY_ATTRIBUTES security_attributes, DWORD creation_disposition, DWORD file_attributes, HANDLE template_file);
-    BOOL(__stdcall *delete_file)(const void *name);
-    DWORD(__stdcall *get_file_attributes)(const void *name);
-    BOOL(__stdcall *get_file_attributes_ex)(const void *name, GET_FILEEX_INFO_LEVELS info_level, void *information);
+    create_file_td create_file;
+    delete_file_td delete_file;
+    get_file_attributes_td get_file_attributes;
+    get_file_attributes_ex_td get_file_attributes_ex;
     void (*make_tempname)(char *buf, size_t len, const char *name, zip_uint32_t i);
-    BOOL(__stdcall *move_file)(const void *from, const void *to, DWORD flags);
-    BOOL(__stdcall *set_file_attributes)(const void *name, DWORD attributes);
+    move_file_td move_file;
+    set_file_attributes_td set_file_attributes;
     char *(*string_duplicate)(const char *string);
 };
+
 
 typedef struct zip_win32_file_operations zip_win32_file_operations_t;
 

@@ -1,3 +1,10 @@
+rizin (0.6.3-1parrot1) parrot-updates; urgency=medium
+
+  * Add autobuild CI script
+  * New upstream version 0.6.3
+
+ -- Nong Hoang Tu <dmknght@parrotsec.org>  Thu, 26 Oct 2023 21:57:39 +0700
+
 rizin (0.6.1-1parrot1) parrot-updates; urgency=medium
 
   * New upstream version 0.6.1

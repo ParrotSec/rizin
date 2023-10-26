@@ -1,3 +1,10 @@
+rizin (0.6.3-2parrot3) parrot-updates; urgency=medium
+
+  * Update changelog for 0.6.3-2parrot2 release
+  * Add a patch to fix build problem
+
+ -- Nong Hoang Tu <dmknght@parrotsec.org>  Fri, 27 Oct 2023 03:06:40 +0700
+
 rizin (0.6.3-2parrot2) parrot-updates; urgency=medium
 
   * Add subproject files to fix the latest build

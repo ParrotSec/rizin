@@ -242,7 +242,7 @@ RZ_IPI int __core_visual_view_graph_update(RzCore *core, RzCoreVisualViewGraph *
 	rz_cons_strcat_at(mainColstr, colx, 2, colw * 2, colh);
 	rz_cons_strcat_at(refsColstr, colx * 2, 2, colw, colh);
 
-	char *output = rz_core_cmd_strf(core, "pd %d @e:asm.flags=0@ 0x%08" PFMT64x "; pds 256 @ 0x%08" PFMT64x "\n",
+	char *output = rz_core_cmd_strf(core, "pd %d @e:asm.flags=0 @ 0x%08" PFMT64x "; pds 256 @ 0x%08" PFMT64x "\n",
 		32, status->addr, status->addr);
 	int disy = colh + 2;
 	rz_cons_strcat_at(output, 10, disy, w, h - disy);
@@ -385,7 +385,7 @@ RZ_IPI int rz_core_visual_view_graph(RzCore *core) {
 			if (rz_cons_fgets(cmd, sizeof(cmd), 0, NULL) < 0) {
 				cmd[0] = '\0';
 			}
-			rz_config_set(core->config, "scr.highlight", cmd);
+			rz_cons_highlight(cmd);
 			rz_cons_set_raw(1);
 			rz_cons_show_cursor(false);
 			rz_cons_clear();

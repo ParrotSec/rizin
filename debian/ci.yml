@@ -15,6 +15,6 @@ before_script:
   - echo "deb http://kaermorn.rfc2549.network/parrot lory main contrib non-free non-free-firmware" | tee /etc/apt/sources.list.d/parrot.list
   - echo "deb http://kaermorn.rfc2549.network/parrot lory-security main contrib non-free non-free-firmware" | tee -a /etc/apt/sources.list.d/parrot.list
   - echo "deb http://kaermorn.rfc2549.network/parrot lory-backports main contrib non-free non-free-firmware" | tee -a /etc/apt/sources.list.d/parrot.list
-  - curl -fsSL http://kaermorn.rfc2549.network/parrot/staging-key.pgp | apt-key --keyring /etc/apt/trusted.gpg.d/parrot-keyring.pgp add -
+  - curl -kfsSL http://kaermorn.rfc2549.network/parrot/staging-key.pgp | apt-key --keyring /etc/apt/trusted.gpg.d/parrot-keyring.gpg add -
   - apt update
 

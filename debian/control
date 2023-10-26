@@ -21,8 +21,8 @@ Build-Depends: debhelper-compat (= 13),
                python3-yaml
 Standards-Version: 4.5.1
 Homepage: https://rizin.re/
-Vcs-Browser: https://nest.parrotsec.org/packages/tools/rizin
-Vcs-Git: https://nest.parrotsec.org/packages/tools/rizin.git
+Vcs-Browser: https://gitlab.com/parrotsec/packages/rizin/
+Vcs-Git: https://gitlab.com/parrotsec/packages/rizin/.git
 Rules-Requires-Root: no
 
 Package: rizin

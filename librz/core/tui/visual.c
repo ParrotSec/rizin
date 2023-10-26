@@ -292,7 +292,8 @@ static const char *help_msg_visual[] = {
 	"d[f?]", "define function, data, code, ..",
 	"D", "enter visual diff mode (set diff.from/to)",
 	"f/F", "set/unset or browse flags. f- to unset, F to browse, ..",
-	"hjkl", "move around (or HJKL) (left-down-up-right)",
+	"hjkl", "move around (left-down-up-right)",
+	"HJKL", "select in cursor mode (left-down-up-right)",
 	"i", "insert hex or string (in hexdump) use tab to toggle",
 	"I", "insert hexpair block ",
 	"mK/'K", "mark/go to Key (any key)",
@@ -1280,10 +1281,10 @@ repeat:
 				rz_cons_newline();
 			}
 			/* prepare highlight */
-			char *cmd = strdup(rz_config_get(core->config, "scr.highlight"));
+			char *cmd = strdup(rz_cons_singleton()->highlight);
 			char *ats = rz_str_newf("%" PFMT64x, curat);
 			if (ats && !*cmd) {
-				(void)rz_config_set(core->config, "scr.highlight", ats);
+				rz_cons_highlight(ats);
 			}
 			/* print disasm */
 			char *d = rz_str_ansi_crop(dis, 0, 0, cols, rows - 9);
@@ -1293,7 +1294,7 @@ repeat:
 			}
 			/* flush and restore highlight */
 			rz_cons_flush();
-			rz_config_set(core->config, "scr.highlight", cmd);
+			rz_cons_highlight(cmd);
 			free(ats);
 			free(cmd);
 			free(dis);
@@ -1344,7 +1345,7 @@ repeat:
 		}
 		goto repeat;
 	} else if (ch == '/') {
-		rz_core_cmd0(core, "?i highlight;e scr.highlight=`yp`");
+		rz_core_prompt_highlight(core);
 		goto repeat;
 	} else if (ch == 'x' || ch == '<') {
 		xref_to = true;
@@ -1431,11 +1432,10 @@ char *getcommapath(RzCore *core) {
 static void visual_comma(RzCore *core) {
 	bool mouse_state = __holdMouseState(core);
 	ut64 addr = core->offset + (core->print->cur_enabled ? core->print->cur : 0);
-	char *comment, *cwd, *cmtfile;
+	char *comment, *cmtfile;
 	const char *prev_cmt = rz_meta_get_string(core->analysis, RZ_META_TYPE_COMMENT, addr);
 	comment = prev_cmt ? strdup(prev_cmt) : NULL;
 	cmtfile = rz_str_between(comment, ",(", ")");
-	cwd = getcommapath(core);
 	if (!cmtfile) {
 		char *fn;
 		fn = rz_cons_input("<comment-file> ");
@@ -1454,11 +1454,13 @@ static void visual_comma(RzCore *core) {
 		free(fn);
 	}
 	if (cmtfile) {
+		char *cwd = getcommapath(core);
 		char *cwf = rz_str_newf("%s" RZ_SYS_DIR "%s", cwd, cmtfile);
 		char *odata = rz_file_slurp(cwf, NULL);
 		if (!odata) {
 			RZ_LOG_ERROR("core: Could not open '%s'.\n", cwf);
 			free(cwf);
+			free(cwd);
 			goto beach;
 		}
 		char *data = rz_core_editor(core, NULL, odata);
@@ -1466,10 +1468,12 @@ static void visual_comma(RzCore *core) {
 		free(data);
 		free(odata);
 		free(cwf);
+		free(cwd);
 	} else {
 		RZ_LOG_ERROR("core: No commafile found.\n");
 	}
 beach:
+	free(cmtfile);
 	free(comment);
 	rz_cons_enable_mouse(mouse_state && rz_config_get_b(core->config, "scr.wheel"));
 }
@@ -1517,7 +1521,7 @@ static void cursor_nextrow(RzCore *core, bool use_ocur) {
 	RzAsmOp op;
 
 	cursor_ocur(core, use_ocur);
-	if (PIDX == 1) { // DISASM
+	if (PIDX == RZ_CORE_VISUAL_MODE_PD) {
 		nextOpcode(core);
 		return;
 	}
@@ -1557,7 +1561,7 @@ static void cursor_nextrow(RzCore *core, bool use_ocur) {
 			return;
 		}
 	}
-	if (p->row_offsets) {
+	if (p->row_offsets && PIDX != RZ_CORE_VISUAL_MODE_PX) {
 		// FIXME: cache the current row
 		row = rz_print_row_at_off(p, p->cur);
 		roff = rz_print_rowoff(p, row);
@@ -1597,7 +1601,7 @@ static void cursor_prevrow(RzCore *core, bool use_ocur) {
 	int row;
 
 	cursor_ocur(core, use_ocur);
-	if (PIDX == 1) { // DISASM
+	if (PIDX == RZ_CORE_VISUAL_MODE_PD) { // DISASM
 		prevOpcode(core);
 		return;
 	}
@@ -1641,7 +1645,7 @@ static void cursor_prevrow(RzCore *core, bool use_ocur) {
 			return;
 		}
 	}
-	if (p->row_offsets) {
+	if (p->row_offsets && PIDX != RZ_CORE_VISUAL_MODE_PX) {
 		int delta, prev_sz;
 
 		// FIXME: cache the current row
@@ -2916,7 +2920,7 @@ RZ_IPI int rz_core_visual_cmd(RzCore *core, const char *arg) {
 				visual_search(core);
 			} else {
 				if (visual->autoblocksize) {
-					rz_core_cmd0(core, "?i highlight;e scr.highlight=`yp`");
+					rz_core_prompt_highlight(core);
 				} else {
 					rz_core_block_size(core, core->blocksize - cols);
 				}

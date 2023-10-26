@@ -1,3 +1,9 @@
+rizin (0.6.3-1parrot5) parrot-updates; urgency=medium
+
+  * Try to fix curl command
+
+ -- Nong Hoang Tu <dmknght@parrotsec.org>  Thu, 26 Oct 2023 22:18:27 +0700
+
 rizin (0.6.3-1parrot4) parrot-updates; urgency=medium
 
   * Fix wrong URL of the repo

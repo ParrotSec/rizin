@@ -1,3 +1,9 @@
+rizin (0.6.3-2parrot6) parrot-updates; urgency=medium
+
+  * Change section type to misc
+
+ -- Nong Hoang Tu <dmknght@parrotsec.org>  Sun, 03 Dec 2023 01:20:24 +0700
+
 rizin (0.6.3-2parrot5) parrot-updates; urgency=medium
 
   * Change CI to online URL

@@ -19,7 +19,7 @@ Build-Depends: debhelper-compat (= 13),
                zlib1g-dev,
                autotools-dev,
                python3-yaml
-Standards-Version: 4.5.1
+Standards-Version: 4.6.2
 Homepage: https://rizin.re/
 Vcs-Browser: https://gitlab.com/parrotsec/packages/rizin/
 Vcs-Git: https://gitlab.com/parrotsec/packages/rizin/.git
@@ -28,7 +28,7 @@ Rules-Requires-Root: no
 Package: rizin
 Architecture: any
 Depends: ${shlibs:Depends}, ${misc:Depends}
-Description: A fork of the rizin reverse engineering framework
+Description: A fork of the radare2 reverse engineering framework
  Rizin is portable and it can be used to analyze binaries,
  disassemble code, debug programs, as a forensics tool,
  as a scriptable command-line hexadecimal editor able to
@@ -62,7 +62,7 @@ Architecture: any
 Depends: ${misc:Depends}, librizin-core (= ${binary:Version}),
          libcapstone-dev, libmagic-dev, libuv1-dev, liblz4-dev,
          libzip-dev,
-Description: devel files from the rizin suite
+Description: Devel files from the rizin suite
  The project aims to create a complete, portable, multi-architecture,
  unix-like toolchain for reverse engineering.
  .

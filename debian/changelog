@@ -1,3 +1,9 @@
+rizin (0.6.3-2parrot7) stable; urgency=medium
+
+  * Correct some descriptions
+
+ -- Nong Hoang Tu <dmknght@parrotsec.org>  Sun, 24 Dec 2023 08:15:44 +0700
+
 rizin (0.6.3-2parrot6) parrot-updates; urgency=medium
 
   * Change section type to misc

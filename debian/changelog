@@ -1,3 +1,9 @@
+rizin (0.7.0-1parrot2) stable; urgency=medium
+
+  * Remove old patches
+
+ -- Nong Hoang Tu <dmknght@parrotsec.org>  Wed, 28 Feb 2024 20:55:11 +0700
+
 rizin (0.7.0-1parrot1) stable; urgency=medium
 
   * Remove trailing space

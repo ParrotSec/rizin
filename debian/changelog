@@ -1,3 +1,12 @@
+rizin (0.7.0-1parrot1) stable; urgency=medium
+
+  * Remove trailing space
+  * Use system libraries to build instead of embedded lib
+  * Fix value of use_sys for lib
+  * New upstream version 0.7.0
+
+ -- Nong Hoang Tu <dmknght@parrotsec.org>  Wed, 28 Feb 2024 16:03:44 +0700
+
 rizin (0.6.3-2parrot7) stable; urgency=medium
 
   * Correct some descriptions

@@ -1,3 +1,9 @@
+rizin (0.7.2-1parrot1) stable; urgency=medium
+
+  * New upstream version 0.7.2
+
+ -- Nong Hoang Tu <dmknght@parrotsec.org>  Thu, 21 Mar 2024 11:46:29 +0700
+
 rizin (0.7.0-1parrot2) stable; urgency=medium
 
   * Remove old patches

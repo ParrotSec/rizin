@@ -1,5 +1,5 @@
 project('rizin', 'c',
-  version: 'v0.7.0',
+  version: 'v0.7.2',
   license: 'LGPL3',
   meson_version: '>=0.55.0',
   default_options: [
@@ -197,7 +197,7 @@ endif
 
 # Handle PCRE2
 cpu_jit_supported = [ 'aarch64', 'arm', 'mips', 'mips64', 'ppc', 'ppc64', 'riscv32', 'riscv64', 's390x', 'x86', 'x86_64' ]
-pcre2_jit_supported = target_machine.cpu_family() in cpu_jit_supported and cc.get_id() != 'tcc'
+pcre2_jit_supported = target_machine.cpu_family() in cpu_jit_supported and cc.get_id() != 'tcc' and target_machine.system() != 'darwin'
 if pcre2_jit_supported
   add_project_arguments(['-DSUPPORTS_PCRE2_JIT'], language: 'c')
 endif
@@ -205,7 +205,7 @@ endif
 pcre2_dep_opt = get_option('use_sys_pcre2')
 pcre2_dep = disabler()
 if (pcre2_dep_opt.enabled() or pcre2_dep_opt.auto()) and not meson.is_cross_build()
-  pcre2_dep = dependency('libpcre2-8', required: false, static: true)
+  pcre2_dep = dependency('libpcre2-8', required: false, static: false)
   if not pcre2_dep.found()
     pcre2_dep = cc.find_library('pcre2', required: true, static: true)
   endif

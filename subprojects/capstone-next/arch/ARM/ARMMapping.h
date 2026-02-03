@@ -17,7 +17,7 @@ ARMBankedReg_lookupBankedRegByEncoding(uint8_t Encoding);
 extern const ARMSysReg_MClassSysReg *
 ARMSysReg_lookupMClassSysRegByEncoding(uint16_t Encoding);
 
-// return name of regiser in friendly string
+// return name of register in friendly string
 const char *ARM_reg_name(csh handle, unsigned int reg);
 
 void ARM_printer(MCInst *MI, SStream *O, void * /* MCRegisterInfo* */ info);
@@ -74,7 +74,7 @@ void ARM_set_detail_op_imm(MCInst *MI, unsigned OpNum, arm_op_type ImmType,
 			   int64_t Imm);
 void ARM_set_detail_op_float(MCInst *MI, unsigned OpNum, uint64_t Imm);
 void ARM_set_detail_op_mem(MCInst *MI, unsigned OpNum, bool is_index_reg,
-			   int scale, int lshift, uint64_t Val);
+			   int scale, uint64_t Val);
 void ARM_set_detail_op_mem_offset(MCInst *MI, unsigned OpNum, uint64_t Val,
 				  bool subtracted);
 void ARM_set_detail_op_neon_lane(MCInst *MI, unsigned OpNum);
